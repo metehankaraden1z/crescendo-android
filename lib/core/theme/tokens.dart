@@ -1,38 +1,29 @@
 import 'package:flutter/widgets.dart';
 
-/// Brand colours, matching the CSS custom properties in the web app's app.css.
+/// Crescendo's record-store palette. Same values as the custom properties in the web app's app.css
+/// (see DESIGN.md in crescendo-web): vinyl-black ground, warm shelf surfaces, card-stock text and one
+/// sticker orange that is only used for scores, filled stars, the primary action and the current selection.
 abstract final class CrColors {
-  static const bg = Color(0xFF0E0D0A);
-  static const bg2 = Color(0xFF14130F);
-  static const surface = Color(0xFF1B1914);
-  static const surface2 = Color(0xFF24211A);
-  static const surface3 = Color(0xFF2E2A21);
-  static const line = Color(0x14F3EBDD); // cream @ 8%
-  static const line2 = Color(0x24F3EBDD); // cream @ 14%
-  static const text = Color(0xFFF3EBDD);
-  static const text2 = Color(0xFFC9BFAD);
-  static const muted = Color(0xFF8E8676);
-  static const gold = Color(0xFFE9B54A);
-  static const gold2 = Color(0xFFF4D66A);
-  static const goldDeep = Color(0xFFA9782A);
-  static const goldSoft = Color(0x24E9B54A); // gold @ 14%
-  static const starEmpty = Color(0xFF3A3529);
-  static const danger = Color(0xFFE7745F);
-  static const ok = Color(0xFF8FCB8B);
-  static const onGold = Color(0xFF15120A);
-
-  static const goldGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [gold2, gold],
-  );
+  static const bg = Color(0xFF121110);
+  static const bg2 = Color(0xFF171614);
+  static const surface = Color(0xFF1C1A17);
+  static const surface2 = Color(0xFF26231F);
+  static const surface3 = Color(0xFF312D28);
+  static const line = Color(0xFF2C2924); // rules
+  static const line2 = Color(0xFF403B34); // rules, button outlines
+  static const line3 = Color(0xFF6B645B); // input borders (3:1)
+  static const text = Color(0xFFF2EFE8);
+  static const text2 = Color(0xFFCFC9BE);
+  static const muted = Color(0xFFA39C90);
+  static const sticker = Color(0xFFFF6A2B);
+  static const sticker2 = Color(0xFFFF8A57); // pressed / preview
+  static const onSticker = Color(0xFF121110);
+  static const starEmpty = Color(0xFF77706A);
+  static const danger = Color(0xFFFF7A66);
 }
 
 abstract final class CrRadius {
-  static const sm = 12.0;
-  static const md = 18.0;
-  static const lg = 26.0;
-  static const pill = 999.0;
+  static const control = 6.0; // buttons, inputs, chips
 }
 
 abstract final class CrSpace {
@@ -42,14 +33,11 @@ abstract final class CrSpace {
   static const lg = 16.0;
   static const xl = 24.0;
   static const xxl = 32.0;
-  static const xxxl = 48.0;
-}
+  static const section = 40.0;
 
-abstract final class CrShadow {
-  static const card = <BoxShadow>[
-    BoxShadow(color: Color(0xCC000000), blurRadius: 80, spreadRadius: -30, offset: Offset(0, 30)),
-  ];
-  static const goldGlow = <BoxShadow>[
-    BoxShadow(color: Color(0x99E9B54A), blurRadius: 30, spreadRadius: -10, offset: Offset(0, 10)),
-  ];
+  /// Page side padding on phones (web: 16px under 640px).
+  static const page = 16.0;
+
+  /// Minimum touch target.
+  static const target = 44.0;
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Crescendo's vinyl-black ground: the window colour while the app starts. -->
+    <color name="crescendo_ground">#121110</color>
+</resources>

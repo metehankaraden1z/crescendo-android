@@ -1,6 +1,12 @@
 import 'package:flutter/widgets.dart';
 
+import '../shared/data/repository.dart';
 import 'session/session_controller.dart';
+
+/// The data layer for a screen: `context.repo.album(id)`.
+extension RepositoryAccess on BuildContext {
+  Repository get repo => Repository(AppScope.read(this).api);
+}
 
 /// Makes the session (and through it the API) available to every screen.
 class AppScope extends InheritedNotifier<SessionController> {

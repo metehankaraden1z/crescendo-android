@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'core/app_scope.dart';
@@ -7,16 +7,14 @@ import 'core/session/session_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/motion.dart';
 import 'core/theme/tokens.dart';
-import 'features/auth/presentation/auth_screen.dart';
 import 'features/shell/app_shell.dart';
-import 'shared/widgets/crescendo_logo.dart';
-import 'shared/widgets/feedback.dart';
+import 'shared/widgets/common.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
     statusBarColor: Colors.transparent,
-    systemNavigationBarColor: CrColors.bg2,
+    systemNavigationBarColor: CrColors.bg,
   ));
   final session = SessionController(ApiService())..restore();
   runApp(CrescendoApp(session: session));
@@ -43,19 +41,14 @@ class CrescendoApp extends StatelessWidget {
   }
 }
 
-/// Splash while the saved session is checked, then login or the main tabs.
+/// The record mark while the saved session is checked, then the app (signed in or not).
 class _Root extends StatelessWidget {
   const _Root();
 
   @override
   Widget build(BuildContext context) {
     final session = AppScope.of(context);
-    if (session.isRestoring) {
-      return const Scaffold(body: Center(child: CrescendoLogo(size: 30)));
-    }
-    if (session.startupError != null) {
-      return Scaffold(body: ErrorView(message: session.startupError!, onRetry: session.restore));
-    }
-    return session.isLoggedIn ? const AppShell() : const AuthScreen();
+    if (session.isRestoring) return const Scaffold(body: Center(child: RecordMark(size: 40)));
+    return const AppShell();
   }
 }

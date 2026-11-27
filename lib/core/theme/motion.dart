@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Same scrolling on iOS and Android: bounce at the edges, no Android glow or stretch.
 class CrescendoScrollBehavior extends ScrollBehavior {

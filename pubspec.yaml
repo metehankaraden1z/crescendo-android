@@ -1,7 +1,7 @@
 name: crescendo
-description: "Crescendo for Android: rate albums track by track."
+description: "Crescendo for Android and iOS: rate albums track by track."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.13.7
@@ -12,6 +12,8 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   google_fonts: ^9.0.0
   http: ^1.6.0
+  material_ui: ^1.11.1
+  webview_flutter: ^4.14.1
 
 dev_dependencies:
   flutter_test:
