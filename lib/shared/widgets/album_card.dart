@@ -41,7 +41,7 @@ class AlbumCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Cover(albumId: a.id, title: a.title, sticker: sticker),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(a.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 15, weight: FontWeight.w600, height: 1.25)),
           if (showArtist && a.artist.isNotEmpty)
             Text(a.artist, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 14, color: CrColors.muted, height: 1.35)),
@@ -84,7 +84,7 @@ class AlbumGrid extends StatelessWidget {
       final w = (box.maxWidth - gap * (columns - 1)) / columns;
       return Wrap(
         spacing: gap,
-        runSpacing: 22,
+        runSpacing: 24,
         children: [
           for (final a in list)
             SizedBox(width: w, child: AlbumCard(album: a, showArtist: showArtist, showMine: showMine, stickerMine: stickerMine)),
@@ -133,7 +133,7 @@ class ProgressCard extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(width: 64, child: Cover(albumId: p.id, title: p.title)),
-            const SizedBox(width: 14),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

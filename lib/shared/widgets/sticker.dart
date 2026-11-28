@@ -41,8 +41,8 @@ class ScoreSticker extends StatelessWidget {
       ),
       child: Text(
         fmtScore(value),
-        style: CrText.number(size: size * 0.32, weight: FontWeight.w800, color: CrColors.onSticker)
-            .copyWith(letterSpacing: -0.3),
+        style: CrText.number(size: size * 0.32, weight: FontWeight.w600, color: CrColors.onSticker)
+            ,
       ),
     );
     if (rotate) disc = Transform.rotate(angle: -9 * math.pi / 180, child: disc);
@@ -51,7 +51,7 @@ class ScoreSticker extends StatelessWidget {
         key: ValueKey('slap-$value'),
         tween: Tween(begin: 0, end: 1),
         duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 180),
-        curve: const Cubic(0.2, 0.9, 0.3, 1.2),
+        curve: const Cubic(0.2, 0.8, 0.2, 1),
         builder: (context, t, child) =>
             Opacity(opacity: t.clamp(0, 1), child: Transform.scale(scale: 1.35 - 0.35 * t, child: child)),
         child: disc,

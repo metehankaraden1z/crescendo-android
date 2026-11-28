@@ -23,7 +23,7 @@ class Avatar extends StatelessWidget {
         decoration: const BoxDecoration(color: CrColors.surface3, shape: BoxShape.circle),
         child: Text(
           name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-          style: CrText.ui(size: size * 0.42, weight: FontWeight.w800, height: 1),
+          style: CrText.ui(size: size * 0.42, weight: FontWeight.w600, height: 1),
         ),
       ),
     );
@@ -40,8 +40,8 @@ class SectionHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: CrColors.text, width: 2))),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -105,7 +105,7 @@ class EmptyState extends StatelessWidget {
       child: Column(
         children: [
           Text(message, textAlign: TextAlign.center, style: CrText.ui(size: 15, color: CrColors.text2)),
-          if (action != null) ...[const SizedBox(height: 14), action!],
+          if (action != null) ...[const SizedBox(height: 16), action!],
         ],
       ),
     );
@@ -172,7 +172,7 @@ class _EqLoaderState extends State<EqLoader> with SingleTickerProviderStateMixin
           mainAxisSize: MainAxisSize.min,
           children: [
             ExcludeSemantics(child: bars),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             Text(widget.label ?? 'Loading…', textAlign: TextAlign.center, style: CrText.ui(size: 15, color: CrColors.text2)),
           ],
         ),
@@ -195,10 +195,10 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Hit a wrong note.', textAlign: TextAlign.center, style: CrText.ui(size: 24, weight: FontWeight.w800)),
-            const SizedBox(height: 10),
+            Text('Hit a wrong note.', textAlign: TextAlign.center, style: CrText.ui(size: 24, weight: FontWeight.w600)),
+            const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center, style: CrText.ui(size: 15, color: CrColors.muted)),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             CrButton.ghost(label: 'Try again', onPressed: onRetry),
           ],
         ),
@@ -298,7 +298,7 @@ class Wordmark extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             RecordMark(size: size * 1.1),
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             Text('CRESCENDO', style: CrText.signage(size, color: CrColors.text).copyWith(letterSpacing: size * 0.02)),
           ],
         ),

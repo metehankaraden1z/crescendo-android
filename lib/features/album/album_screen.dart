@@ -164,7 +164,7 @@ class _AlbumBodyState extends State<_AlbumBody> {
     if (!await requireLogin(context)) return;
     if (!mounted) return;
     if (a.myScore == null) {
-      showToast(context, 'Give the album a star rating first, then save your review.', error: true);
+      showToast(context, 'Give the album a star rating first, then save your review', error: true);
       return;
     }
     setState(() => _savingReview = true);
@@ -196,8 +196,8 @@ class _AlbumBodyState extends State<_AlbumBody> {
     for (final t in a.tracks) {
       if (discs > 1 && t.disc != lastDisc) {
         rows.add(Padding(
-          padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
-          child: Text('Disc ${t.disc}', style: CrText.ui(size: 14, weight: FontWeight.w800)),
+          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+          child: Text('Disc ${t.disc}', style: CrText.ui(size: 14, weight: FontWeight.w600)),
         ));
       }
       lastDisc = t.disc;
@@ -214,7 +214,7 @@ class _AlbumBodyState extends State<_AlbumBody> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(width: (width * 0.78).clamp(200, 300), child: Cover(albumId: a.id, title: a.title, size: 500)),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               Semantics(header: true, child: Text(CrText.upper(a.title), style: CrText.signage(width < 400 ? 40 : 48))),
               const SizedBox(height: 12),
               Wrap(
@@ -226,11 +226,11 @@ class _AlbumBodyState extends State<_AlbumBody> {
                       onTap: () => openArtist(context, a.artistId!),
                       semanticLabel: 'Artist: ${a.artist}',
                       child: Text(a.artist,
-                          style: CrText.ui(size: 18, weight: FontWeight.w700).copyWith(
+                          style: CrText.ui(size: 18, weight: FontWeight.w600).copyWith(
                               decoration: TextDecoration.underline, decorationColor: CrColors.line3)),
                     )
                   else
-                    Text(a.artist, style: CrText.ui(size: 18, weight: FontWeight.w700)),
+                    Text(a.artist, style: CrText.ui(size: 18, weight: FontWeight.w600)),
                   Text(' · ${a.meta}', style: CrText.ui(size: 18, color: CrColors.muted)),
                 ],
               ),
@@ -238,14 +238,14 @@ class _AlbumBodyState extends State<_AlbumBody> {
                 const SizedBox(height: 16),
                 Wrap(spacing: 8, runSpacing: 8, children: [for (final g in a.genres.take(6)) Chip2(g)]),
               ],
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               _ScoreRow(
                 label: 'Crescendo average',
                 child: a.avg == null
                     ? Text('No ratings yet', style: CrText.ui(size: 16, weight: FontWeight.w600, color: CrColors.muted))
                     : Row(children: [
                         ScoreSticker(value: a.avg!, rotate: false),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 12),
                         Text(plural(a.count, 'rating'), style: CrText.ui(size: 16, weight: FontWeight.w600, color: CrColors.muted)),
                       ]),
               ),
@@ -261,7 +261,7 @@ class _AlbumBodyState extends State<_AlbumBody> {
                 ]),
               ),
               const SizedBox(height: 20),
-              Wrap(spacing: 10, runSpacing: 10, children: [
+              Wrap(spacing: 12, runSpacing: 12, children: [
                 if (a.tracks.isNotEmpty) CrButton(label: 'Rate track by track', icon: Icons.play_arrow_rounded, large: true, onPressed: _openSession),
                 CrButton.ghost(
                   label: a.listenLater ? 'In Listen Later' : 'Listen later',
@@ -332,7 +332,7 @@ class _ScoreRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: CrText.ui(size: 13, weight: FontWeight.w700, color: CrColors.text2)),
+        Text(label, style: CrText.ui(size: 13, weight: FontWeight.w600, color: CrColors.text2)),
         const SizedBox(height: 8),
         child,
       ]),
@@ -354,7 +354,7 @@ class _Progress extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(CrSpace.page, 20, CrSpace.page, 0),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
         child: done
             ? Row(children: [
@@ -367,19 +367,19 @@ class _Progress extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text.rich(TextSpan(children: [
-                    TextSpan(text: 'Album complete. ', style: CrText.ui(size: 15, weight: FontWeight.w800)),
+                    TextSpan(text: 'Album complete. ', style: CrText.ui(size: 15, weight: FontWeight.w600)),
                     TextSpan(text: 'You rated all $total tracks, average ${fmtScore(album.myTrackAverage)}.'),
                   ]), style: CrText.ui(size: 15)),
                 ),
               ])
             : Row(children: [
                 Text.rich(TextSpan(children: [
-                  TextSpan(text: '$rated', style: CrText.number(size: 15, weight: FontWeight.w800)),
+                  TextSpan(text: '$rated', style: CrText.number(size: 15, weight: FontWeight.w600)),
                   TextSpan(text: ' of $total rated'),
                 ]), style: CrText.ui(size: 15)),
-                const SizedBox(width: 14),
+                const SizedBox(width: 16),
                 Expanded(child: ProgressBar(fraction: rated / total)),
-                const SizedBox(width: 14),
+                const SizedBox(width: 16),
                 CrButton.quiet(label: rated == 0 ? 'Start' : 'Continue', onPressed: onResume),
               ]),
       ),
@@ -398,7 +398,7 @@ class _TrackRow extends StatelessWidget {
     final t = track;
     final rated = t.my != null;
     return Container(
-      padding: const EdgeInsets.fromLTRB(4, 10, 0, 4),
+      padding: const EdgeInsets.fromLTRB(4, 12, 0, 4),
       decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: CrColors.line))),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,7 +407,7 @@ class _TrackRow extends StatelessWidget {
             width: 28,
             child: Text('${t.position}',
                 textAlign: TextAlign.right,
-                style: CrText.number(size: 15, weight: rated ? FontWeight.w700 : FontWeight.w400, color: rated ? CrColors.sticker : CrColors.muted)),
+                style: CrText.number(size: 15, weight: rated ? FontWeight.w600 : FontWeight.w400, color: rated ? CrColors.sticker : CrColors.muted)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -418,18 +418,18 @@ class _TrackRow extends StatelessWidget {
                   Expanded(child: Text(t.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 16, weight: FontWeight.w600, height: 1.3))),
                   if (fmtLength(t.lengthMs).isNotEmpty)
                     Padding(
-                      padding: const EdgeInsets.only(left: 10, right: 4),
+                      padding: const EdgeInsets.only(left: 12, right: 4),
                       child: Text(fmtLength(t.lengthMs), style: CrText.number(size: 14, weight: FontWeight.w400, color: CrColors.muted)),
                     ),
                 ]),
                 if (t.credit != null) Text(t.credit!, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 13, color: CrColors.muted)),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Semantics(
                   label: t.avg == null ? 'No community ratings' : 'Community average ${fmtScore(t.avg)}, ${plural(t.count, 'rating')}',
                   excludeSemantics: true,
                   child: Row(children: [
-                    Text('Avg', style: CrText.ui(size: 13, weight: FontWeight.w700, color: CrColors.text2)),
-                    const SizedBox(width: 10),
+                    Text('Avg', style: CrText.ui(size: 13, weight: FontWeight.w600, color: CrColors.text2)),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(3),
@@ -446,7 +446,7 @@ class _TrackRow extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     SizedBox(width: 28, child: Text(t.avg == null ? '–' : fmtScore(t.avg), style: CrText.number(size: 13, color: CrColors.text2))),
                     SizedBox(width: 34, child: Text(t.count > 0 ? '(${t.count})' : '', style: CrText.ui(size: 13, color: CrColors.muted))),
                   ]),
@@ -480,7 +480,7 @@ class _ReviewItem extends StatelessWidget {
             child: Pressable(
               onTap: () => openUser(context, r.username),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(r.username, style: CrText.ui(size: 15, weight: FontWeight.w700)),
+                Text(r.username, style: CrText.ui(size: 15, weight: FontWeight.w600)),
                 Text(timeAgo(r.updatedAt), style: CrText.ui(size: 13, color: CrColors.muted)),
               ]),
             ),

@@ -86,8 +86,8 @@ class _ProfileBodyState extends State<_ProfileBody> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Edit bio', style: CrText.ui(size: 24, weight: FontWeight.w800)),
-            const SizedBox(height: 6),
+            Text('Edit bio', style: CrText.ui(size: 24, weight: FontWeight.w600)),
+            const SizedBox(height: 8),
             Text('A line or two about what you listen to.', style: CrText.ui(size: 15, color: CrColors.text2)),
             const SizedBox(height: 16),
             TextField(controller: controller, maxLength: 280, minLines: 3, maxLines: 5, autofocus: true, style: CrText.ui(size: 16)),
@@ -169,26 +169,26 @@ class _ProfileBodyState extends State<_ProfileBody> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Avatar(name: d.username, size: 96),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               Semantics(header: true, child: Text(CrText.upper(d.username), style: CrText.signage(width < 400 ? 44 : 56))),
               const SizedBox(height: 12),
               Text('Listener since ${monthYear(d.joined)}', style: CrText.ui(size: 13, color: CrColors.muted)),
               if (d.bio.isNotEmpty || me) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(
                   d.bio.isNotEmpty ? d.bio : "Add a bio so people know what you're into.",
                   style: CrText.ui(size: 16, color: d.bio.isNotEmpty ? CrColors.text2 : CrColors.muted),
                 ),
               ],
-              const SizedBox(height: 14),
-              Wrap(spacing: 22, runSpacing: 6, children: [
+              const SizedBox(height: 16),
+              Wrap(spacing: 24, runSpacing: 8, children: [
                 for (final (n, label) in stats)
                   Text.rich(TextSpan(children: [
-                    TextSpan(text: fmtCount(n), style: CrText.number(size: 15, weight: FontWeight.w800)),
+                    TextSpan(text: fmtCount(n), style: CrText.number(size: 15, weight: FontWeight.w600)),
                     TextSpan(text: ' $label'),
                   ]), style: CrText.ui(size: 15, color: CrColors.text2)),
               ]),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               side,
             ],
           ),
@@ -228,7 +228,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Row(children: [
                         SizedBox(width: 26, child: Text('${i + 1}', textAlign: TextAlign.right, style: CrText.number(size: 15, weight: FontWeight.w400, color: CrColors.muted))),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 16),
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(s.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 15, weight: FontWeight.w600)),
@@ -251,16 +251,16 @@ class _ProfileBodyState extends State<_ProfileBody> {
                     onTap: () => openArtist(context, a.id),
                     semanticLabel: '${a.name}, ${plural(a.n, 'rating')}, ${fmtScore(a.score)} of 5',
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Row(children: [
                         SizedBox(
                           width: 52,
                           child: a.coverAlbum != null ? Cover(albumId: a.coverAlbum, title: a.name, round: true) : Avatar(name: a.name, size: 52),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 16),
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(a.name, style: CrText.ui(size: 15, weight: FontWeight.w700)),
+                            Text(a.name, style: CrText.ui(size: 15, weight: FontWeight.w600)),
                             Text(plural(a.n, 'rating'), style: CrText.ui(size: 13, color: CrColors.muted)),
                           ]),
                         ),
@@ -296,8 +296,8 @@ class _MatchRing extends StatelessWidget {
         height: 108,
         decoration: const BoxDecoration(color: CrColors.sticker, shape: BoxShape.circle),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text('$percent%', style: CrText.number(size: 30, weight: FontWeight.w800, color: CrColors.onSticker)),
-          Text('taste match', style: CrText.ui(size: 11, weight: FontWeight.w700, color: CrColors.onSticker, height: 1.1)),
+          Text('$percent%', style: CrText.number(size: 30, weight: FontWeight.w600, color: CrColors.onSticker)),
+          Text('taste match', style: CrText.ui(size: 11, weight: FontWeight.w600, color: CrColors.onSticker, height: 1.1)),
         ]),
       ),
     );
@@ -315,10 +315,10 @@ class _GenreFingerprint extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 4), // sits right under the section's own rule
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Genre fingerprint', style: CrText.ui(size: 18, weight: FontWeight.w800)),
+        Text('Genre fingerprint', style: CrText.ui(size: 18, weight: FontWeight.w600)),
         const SizedBox(height: 4),
         Text("Share of taste by genre, weighted toward what's rated highest.", style: CrText.ui(size: 14, color: CrColors.text2)),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         if (genres.isEmpty)
           Text('No genre data yet for the rated albums.', style: CrText.ui(size: 14, color: CrColors.muted))
         else
@@ -330,7 +330,7 @@ class _GenreFingerprint extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(children: [
                   SizedBox(width: 118, child: Text(g.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 14, color: CrColors.text2))),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: SizedBox(
                       height: 12,
@@ -376,10 +376,10 @@ class _SongRatings extends StatelessWidget {
       }
     }
     return Container(
-      padding: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.only(top: 16),
       decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Song ratings', style: CrText.ui(size: 18, weight: FontWeight.w800)),
+        Text('Song ratings', style: CrText.ui(size: 18, weight: FontWeight.w600)),
         const SizedBox(height: 4),
         Text('How ${plural(total, 'song rating')} are spread across the 5-star scale.', style: CrText.ui(size: 14, color: CrColors.text2)),
         const SizedBox(height: 16),
@@ -405,7 +405,7 @@ class _SongRatings extends StatelessWidget {
             ]),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         ExcludeSemantics(
           child: Row(children: [
             for (var i = 0; i < 10; i++)
@@ -417,7 +417,7 @@ class _SongRatings extends StatelessWidget {
           Expanded(
             child: Text.rich(TextSpan(children: [
               const TextSpan(text: 'Average '),
-              TextSpan(text: fmtScore(data.average), style: CrText.ui(size: 14, weight: FontWeight.w800, color: CrColors.text)),
+              TextSpan(text: fmtScore(data.average), style: CrText.ui(size: 14, weight: FontWeight.w600, color: CrColors.text)),
               const TextSpan(text: ' of 5'),
             ]), style: CrText.ui(size: 14, color: CrColors.text2)),
           ),
@@ -426,7 +426,7 @@ class _SongRatings extends StatelessWidget {
         if (verdict.isNotEmpty)
           Container(
             margin: const EdgeInsets.only(top: 16),
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: CrColors.surface2,
               borderRadius: BorderRadius.circular(CrRadius.control),

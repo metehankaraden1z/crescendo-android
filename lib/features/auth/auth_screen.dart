@@ -82,7 +82,7 @@ class _AuthScreenState extends State<AuthScreen> {
         await session.login(name, pass);
       }
       if (!mounted) return;
-      if (_join && widget.reason != 'rate') showToast(context, 'Welcome, $name! Search an album to start rating.');
+      if (_join && widget.reason != 'rate') showToast(context, 'Account created. Search an album to start rating.');
       if (widget.asPage) Navigator.of(context).pop();
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -124,11 +124,11 @@ class _AuthScreenState extends State<AuthScreen> {
         else
           const Align(alignment: Alignment.centerLeft, child: Wordmark()),
         const SizedBox(height: CrSpace.xl),
-        Semantics(header: true, child: Text(_join ? 'Create your account' : 'Log in', style: CrText.ui(size: 28, weight: FontWeight.w800, height: 1.15))),
+        Semantics(header: true, child: Text(_join ? 'Create your account' : 'Log in', style: CrText.ui(size: 28, weight: FontWeight.w600, height: 1.15))),
         const SizedBox(height: 8),
         Text(lede, style: CrText.ui(size: 15, color: CrColors.text2)),
         if (_join) ...[
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           for (final perk in const [
             'Rate albums song by song, in half-stars',
             'Get your Taste DNA: genres, habits, all-time favorites',
@@ -142,7 +142,7 @@ class _AuthScreenState extends State<AuthScreen> {
               ]),
             ),
         ],
-        const SizedBox(height: 22),
+        const SizedBox(height: 24),
         _Field(
           label: 'Username',
           controller: _user,
@@ -151,7 +151,7 @@ class _AuthScreenState extends State<AuthScreen> {
           autofill: const [AutofillHints.username],
           onSubmitted: (_) => _passFocus.requestFocus(),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         _Field(
           label: 'Password',
           controller: _pass,
@@ -162,7 +162,7 @@ class _AuthScreenState extends State<AuthScreen> {
           onSubmitted: (_) => _submit(),
         ),
         if (_join && session.turnstileSiteKey != null) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           CaptchaView(
             key: ValueKey(_captchaKey),
             baseUrl: session.api.baseUrl,
@@ -177,7 +177,7 @@ class _AuthScreenState extends State<AuthScreen> {
             child: Text(_error, style: CrText.ui(size: 14, color: CrColors.danger)),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         CrButton(label: _join ? 'Create my account' : 'Log in', onPressed: _submit, busy: _busy, large: true, expand: true),
         const SizedBox(height: 12),
         Row(
@@ -193,7 +193,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   widthFactor: 1,
                   child: Text(
                     _join ? 'Log in' : 'Create an account',
-                    style: CrText.ui(size: 14, weight: FontWeight.w700).copyWith(decoration: TextDecoration.underline),
+                    style: CrText.ui(size: 14, weight: FontWeight.w600).copyWith(decoration: TextDecoration.underline),
                   ),
                 ),
               ),
@@ -232,7 +232,7 @@ class _Field extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: CrText.ui(size: 14, weight: FontWeight.w600)),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         TextField(
           controller: controller,
           focusNode: focusNode,
@@ -246,7 +246,7 @@ class _Field extends StatelessWidget {
           decoration: InputDecoration(constraints: const BoxConstraints(minHeight: 48), semanticCounterText: label),
         ),
         if (hint != null) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Text(hint!, style: CrText.ui(size: 13, color: CrColors.text2)),
         ],
       ],

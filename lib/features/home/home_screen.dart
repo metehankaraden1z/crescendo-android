@@ -18,7 +18,7 @@ import '../../shared/widgets/search_box.dart';
 import '../../shared/widgets/sticker.dart';
 import '../shell/app_shell.dart';
 
-/// Home: the shop window when signed out (landing), "What are we rating today?" when signed in.
+/// Home: the shop window when signed out (landing), "Rate an album" when signed in.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -98,14 +98,14 @@ class _LandingState extends State<_Landing> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Semantics(header: true, child: Text('EVERY SONG\nGETS A SCORE.', style: CrText.signage(54))),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               Text(
                 'Search any album, give each track its own rating in half-stars, and Crescendo turns your ratings into a profile of your taste.',
                 style: CrText.ui(size: 17, color: CrColors.text2),
               ),
               const SizedBox(height: 24),
               SearchBox(controller: _q, onSubmit: (q) => _search(context, q)),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 12,
@@ -133,9 +133,9 @@ class _LandingState extends State<_Landing> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('START WITH A RECORD\nYOU KNOW BY HEART.', style: CrText.signage(36)),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text('Free, no ads, and nothing deciding what you should like.', style: CrText.ui(size: 16, color: CrColors.text2)),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 CrButton(label: 'Create a free account', large: true, onPressed: () => requireLogin(context)),
               ],
             ),
@@ -193,7 +193,7 @@ class _Bin extends StatelessWidget {
             ],
           );
         }),
-        const SizedBox(height: 26),
+        const SizedBox(height: 24),
         Text('On the shelf right now: what listeners are rating on Crescendo, with their average scores.',
             style: CrText.ui(size: 14, color: CrColors.muted)),
       ],
@@ -235,7 +235,6 @@ class _WelcomeState extends State<_Welcome> {
   @override
   Widget build(BuildContext context) {
     final d = widget.data;
-    final name = AppScope.of(context).username;
     final fresh = d.songs == 0 && d.albums == 0;
     final shell = AppShell.of(context);
     return ListView(
@@ -249,16 +248,16 @@ class _WelcomeState extends State<_Welcome> {
             children: [
               Semantics(
                 header: true,
-                child: Text(fresh ? "Let's rate your first album, $name." : 'What are we rating today, $name?',
-                    style: CrText.ui(size: 28, weight: FontWeight.w800, height: 1.15)),
+                child: Text(fresh ? 'Rate your first album' : 'Rate an album',
+                    style: CrText.ui(size: 28, weight: FontWeight.w600, height: 1.15)),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               SearchBox(controller: _q, hint: 'Search an album to rate', onSubmit: (q) => _search(context, q)),
               if (!fresh) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 18,
+                  spacing: 16,
                   children: [
                     _Stat(d.songs, 'songs'),
                     _Stat(d.albums, 'albums'),
@@ -307,7 +306,7 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text.rich(
         TextSpan(children: [
-          TextSpan(text: fmtCount(n), style: CrText.number(size: 15, weight: FontWeight.w700)),
+          TextSpan(text: fmtCount(n), style: CrText.number(size: 15, weight: FontWeight.w600)),
           TextSpan(text: ' $label'),
         ]),
         style: CrText.ui(size: 15, color: CrColors.text2),

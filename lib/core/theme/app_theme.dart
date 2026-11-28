@@ -46,7 +46,7 @@ abstract final class AppTheme {
         filled: true,
         fillColor: CrColors.surface,
         hintStyle: CrText.ui(color: CrColors.muted),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         enabledBorder: border(CrColors.line3),
         border: border(CrColors.line3),
         focusedBorder: border(CrColors.sticker),

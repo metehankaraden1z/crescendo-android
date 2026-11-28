@@ -23,19 +23,19 @@ abstract final class CrText {
       TextStyle(fontSize: size, fontWeight: weight, color: color, height: height);
 
   /// Section heading under which a 2px rule runs (the shelf edge).
-  static TextStyle section() => ui(size: 21, weight: FontWeight.w800, height: 1.15);
+  static TextStyle section() => ui(size: 21, weight: FontWeight.w600, height: 1.15);
 
   /// Numbers that line up in columns.
-  static TextStyle number({double size = 15, FontWeight weight = FontWeight.w700, Color color = CrColors.text}) =>
+  static TextStyle number({double size = 15, FontWeight weight = FontWeight.w600, Color color = CrColors.text}) =>
       ui(size: size, weight: weight, color: color, height: 1.2)
           .copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
   static TextTheme get textTheme => TextTheme(
-        titleLarge: ui(size: 20, weight: FontWeight.w700),
-        titleMedium: ui(size: 17, weight: FontWeight.w700),
+        titleLarge: ui(size: 20, weight: FontWeight.w600),
+        titleMedium: ui(size: 17, weight: FontWeight.w600),
         bodyLarge: ui(size: 16),
         bodyMedium: ui(size: 15, color: CrColors.text2),
         bodySmall: ui(size: 13, color: CrColors.muted),
-        labelLarge: ui(size: 15, weight: FontWeight.w700),
+        labelLarge: ui(size: 15, weight: FontWeight.w600),
       );
 }

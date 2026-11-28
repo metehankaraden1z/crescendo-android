@@ -54,7 +54,7 @@ class _AccountSheetState extends State<_AccountSheet> {
       session.setUser(user);
       if (!mounted) return;
       Navigator.of(context).pop();
-      showToast(context, hasPassword ? 'Password changed. Other devices were signed out.' : 'Password set.');
+      showToast(context, hasPassword ? 'Password changed. Other devices were signed out.' : 'Password set');
     } on ApiException catch (e) {
       if (mounted) setState(() => _pwError = e.message);
     } finally {
@@ -73,7 +73,7 @@ class _AccountSheetState extends State<_AccountSheet> {
     session.setUser(null);
     if (!mounted) return;
     Navigator.of(context).pop();
-    showToast(context, 'Signed out of every device.');
+    showToast(context, 'Signed out of every device');
   }
 
   Future<void> _deleteAccount(bool hasPassword) async {
@@ -96,7 +96,7 @@ class _AccountSheetState extends State<_AccountSheet> {
     session.setUser(null);
     if (!mounted) return;
     Navigator.of(context).pop();
-    showToast(context, 'Your account was deleted.');
+    showToast(context, 'Your account was deleted');
   }
 
   @override
@@ -109,9 +109,9 @@ class _AccountSheetState extends State<_AccountSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label, style: CrText.ui(size: 14, weight: FontWeight.w600)),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             TextField(controller: c, obscureText: obscure, autocorrect: false, enableSuggestions: false, style: CrText.ui(size: 16)),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
           ],
         );
 
@@ -120,12 +120,12 @@ class _AccountSheetState extends State<_AccountSheet> {
           padding: const EdgeInsets.only(top: 20),
           decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(title, style: CrText.ui(size: 18, weight: FontWeight.w800, color: danger ? CrColors.danger : CrColors.text)),
+            Text(title, style: CrText.ui(size: 18, weight: FontWeight.w600, color: danger ? CrColors.danger : CrColors.text)),
             if (text != null) ...[
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Text(text, style: CrText.ui(size: 14, color: CrColors.text2)),
             ],
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             ...children,
           ]),
         );
@@ -137,13 +137,13 @@ class _AccountSheetState extends State<_AccountSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(children: [
-              Expanded(child: Text('Account', style: CrText.ui(size: 26, weight: FontWeight.w800))),
+              Expanded(child: Text('Account', style: CrText.ui(size: 26, weight: FontWeight.w600))),
               CrIconButton(icon: Icons.close_rounded, label: 'Close', onPressed: () => Navigator.of(context).pop()),
             ]),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text.rich(TextSpan(children: [
               const TextSpan(text: 'Signed in as '),
-              TextSpan(text: session.username, style: CrText.ui(size: 15, weight: FontWeight.w800)),
+              TextSpan(text: session.username, style: CrText.ui(size: 15, weight: FontWeight.w600)),
               TextSpan(text: google ? ' · linked to Google.' : '.'),
             ]), style: CrText.ui(size: 15, color: CrColors.text2)),
             section(pw ? 'Change password' : 'Set a password', pw ? null : 'You sign in with Google. A password lets you log in with your username too.', [

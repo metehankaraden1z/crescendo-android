@@ -20,7 +20,7 @@ class FeedItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final e = event;
-    final bold = CrText.ui(size: 15, weight: FontWeight.w700);
+    final bold = CrText.ui(size: 15, weight: FontWeight.w600);
     final List<InlineSpan> what;
     String detail = '';
     if (e.kind == 'songs') {
@@ -44,7 +44,7 @@ class FeedItem extends StatelessWidget {
     void open() => e.albumId != null ? openAlbum(context, e.albumId!) : (e.itemId != null ? openArtist(context, e.itemId!) : null);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -53,7 +53,7 @@ class FeedItem extends StatelessWidget {
             semanticLabel: 'Open ${e.username}',
             child: const SizedBox(width: CrSpace.target, height: CrSpace.target).withChild(Avatar(name: e.username)),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Pressable(
               onTap: open,
@@ -64,7 +64,7 @@ class FeedItem extends StatelessWidget {
                   const SizedBox(height: 4),
                   Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 10,
+                    spacing: 12,
                     runSpacing: 2,
                     children: [
                       ScoreLine(value: e.score),
@@ -74,7 +74,7 @@ class FeedItem extends StatelessWidget {
                   ),
                   if (e.review.isNotEmpty)
                     Padding(
-                      padding: const EdgeInsets.only(top: 6),
+                      padding: const EdgeInsets.only(top: 8),
                       child: Text(
                         '“${e.review.length > 180 ? '${e.review.substring(0, 180)}…' : e.review}”',
                         style: CrText.ui(size: 14, color: CrColors.text2),

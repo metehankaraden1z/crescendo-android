@@ -121,8 +121,8 @@ class _SearchScreenState extends State<SearchScreen> {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.fromLTRB(CrSpace.page, 28, CrSpace.page, CrSpace.section),
           children: [
-            Semantics(header: true, child: Text('Search', style: CrText.ui(size: 28, weight: FontWeight.w800, height: 1.15))),
-            const SizedBox(height: 18),
+            Semantics(header: true, child: Text('Search', style: CrText.ui(size: 28, weight: FontWeight.w600, height: 1.15))),
+            const SizedBox(height: 16),
             SearchBox(
               controller: _q,
               focusNode: _focus,
@@ -134,15 +134,15 @@ class _SearchScreenState extends State<SearchScreen> {
                 _run(q);
               },
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             _TypeTabs(artists: _artists, onChanged: _setType),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Semantics(
               liveRegion: true,
               child: _searching
                   ? Row(children: [
                       const EqLoader(small: true),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       Text('Searching all of MusicBrainz…', style: CrText.ui(size: 14, color: CrColors.muted)),
                     ])
                   : _error != null
@@ -152,7 +152,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         ])
                       : const SizedBox.shrink(),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             ..._results(),
           ],
         ),
@@ -183,14 +183,14 @@ class _SearchScreenState extends State<SearchScreen> {
             onTap: () => openArtist(context, ar.id),
             semanticLabel: 'Artist page: ${ar.name}',
             child: Container(
-              padding: const EdgeInsets.only(top: 16, bottom: 6),
+              padding: const EdgeInsets.only(top: 16, bottom: 8),
               decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
               child: Row(children: [
                 Avatar(name: ar.name, size: 52),
-                const SizedBox(width: 14),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(ar.name, style: CrText.ui(size: 24, weight: FontWeight.w800, height: 1.15)),
+                    Text(ar.name, style: CrText.ui(size: 24, weight: FontWeight.w600, height: 1.15)),
                     if (ar.meta.isNotEmpty) Text(ar.meta, style: CrText.ui(size: 14, color: CrColors.muted)),
                   ]),
                 ),
@@ -219,13 +219,13 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _subHead(String title, int n) => Padding(
-        padding: const EdgeInsets.only(top: 24, bottom: 14),
+        padding: const EdgeInsets.only(top: 24, bottom: 16),
         child: Text.rich(
           TextSpan(children: [
             TextSpan(text: title),
             TextSpan(text: '  $n', style: CrText.ui(size: 15, color: CrColors.muted)),
           ]),
-          style: CrText.ui(size: 18, weight: FontWeight.w700),
+          style: CrText.ui(size: 18, weight: FontWeight.w600),
         ),
       );
 }
@@ -248,11 +248,11 @@ class _TypeTabs extends StatelessWidget {
             onTap: () => onChanged(value),
             child: Container(
               constraints: const BoxConstraints(minHeight: 40),
-              padding: const EdgeInsets.symmetric(horizontal: 18),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(color: on ? CrColors.sticker : Colors.transparent, borderRadius: BorderRadius.circular(4)),
               child: Align(
                 widthFactor: 1,
-                child: Text(label, style: CrText.ui(size: 15, weight: FontWeight.w700, color: on ? CrColors.onSticker : CrColors.text2)),
+                child: Text(label, style: CrText.ui(size: 15, weight: FontWeight.w600, color: on ? CrColors.onSticker : CrColors.text2)),
               ),
             ),
           ),
@@ -287,10 +287,10 @@ class _ArtistRow extends StatelessWidget {
         decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
         child: Row(children: [
           Avatar(name: artist.name, size: 52),
-          const SizedBox(width: 14),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(artist.name, style: CrText.ui(size: 16, weight: FontWeight.w700)),
+              Text(artist.name, style: CrText.ui(size: 16, weight: FontWeight.w600)),
               if (artist.meta.isNotEmpty) Text(artist.meta, style: CrText.ui(size: 13, color: CrColors.muted)),
             ]),
           ),

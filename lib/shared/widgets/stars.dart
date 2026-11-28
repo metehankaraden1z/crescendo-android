@@ -151,7 +151,7 @@ class RatingLine extends StatelessWidget {
             value == null ? '—' : fmtScore(value),
             style: value == null
                 ? CrText.ui(size: 15, color: CrColors.muted)
-                : CrText.number(size: 15, weight: FontWeight.w800),
+                : CrText.number(size: 15, weight: FontWeight.w600),
           ),
         ),
         if (value != null)
@@ -185,8 +185,8 @@ class ScoreLine extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Stars(value: value.round(), size: size),
-        const SizedBox(width: 6),
-        Text(fmtScore(precise ?? value), style: CrText.number(size: 14, weight: FontWeight.w800)),
+        const SizedBox(width: 8),
+        Text(fmtScore(precise ?? value), style: CrText.number(size: 14, weight: FontWeight.w600)),
       ],
     );
   }

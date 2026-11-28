@@ -61,7 +61,7 @@ class CrButton extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: CrText.ui(size: large ? 16 : 15, weight: FontWeight.w700, color: fg, height: 1.2),
+            style: CrText.ui(size: large ? 16 : 15, weight: FontWeight.w600, color: fg, height: 1.2),
           ),
         ),
       ],
@@ -76,7 +76,7 @@ class CrButton extends StatelessWidget {
           onTap: enabled ? onPressed : null,
           child: Container(
             constraints: BoxConstraints(minHeight: large ? 52 : CrSpace.target),
-            padding: EdgeInsets.symmetric(horizontal: large ? 22 : 16),
+            padding: EdgeInsets.symmetric(horizontal: large ? 24 : 16),
             decoration: BoxDecoration(
               color: bg,
               borderRadius: BorderRadius.circular(CrRadius.control),

@@ -40,7 +40,7 @@ class SearchBox extends StatelessWidget {
         hintText: hint,
         prefixIcon: const Icon(Icons.search_rounded, color: CrColors.muted, size: 20),
         constraints: const BoxConstraints(minHeight: 56),
-        contentPadding: const EdgeInsets.symmetric(vertical: 17, horizontal: 14),
+        contentPadding: const EdgeInsets.symmetric(vertical: 17, horizontal: 16),
       ),
     );
     if (!showButton) return Semantics(label: 'Search albums or artists', child: field);
@@ -48,7 +48,7 @@ class SearchBox extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(label: 'Search albums or artists', child: field),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         CrButton(label: 'Search', onPressed: () => onSubmit(controller.text.trim()), large: true, expand: true),
       ],
     );

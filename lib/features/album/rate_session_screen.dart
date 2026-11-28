@@ -135,7 +135,7 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
     if (!await requireLogin(context)) return;
     if (!mounted) return;
     if (_albumScore == null) {
-      showToast(context, 'Pick a star rating for the album first.', error: true);
+      showToast(context, 'Pick a star rating for the album first', error: true);
       return;
     }
     setState(() => _saving = true);
@@ -206,11 +206,11 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
           header: true,
           child: Text(CrText.upper(t.title), textAlign: TextAlign.center, style: CrText.signage(width < 400 ? 44 : 56)),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Text(meta, textAlign: TextAlign.center, style: CrText.ui(size: 15, color: CrColors.text2)),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         Stars(value: t.my, size: (width - 60) / 5 > 56 ? 56 : (width - 60) / 5, label: 'Rate ${t.title}', onChanged: _rate),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         SizedBox(
           height: 66,
           child: Semantics(
@@ -222,7 +222,7 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -247,16 +247,16 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
         Text(rated == total ? 'Album complete' : '$rated of $total tracks rated', style: CrText.number(size: 15, color: CrColors.text2)),
         const SizedBox(height: 16),
         Semantics(header: true, child: Text('NOW THE ALBUM\nAS A WHOLE', textAlign: TextAlign.center, style: CrText.signage(width < 400 ? 40 : 50))),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Text.rich(
           avg == null
               ? const TextSpan(text: 'You skipped every track. You can still rate the album.')
               : TextSpan(children: [
                   const TextSpan(text: 'Your track average is '),
-                  TextSpan(text: fmtScore(avg), style: CrText.ui(size: 15, weight: FontWeight.w800)),
+                  TextSpan(text: fmtScore(avg), style: CrText.ui(size: 15, weight: FontWeight.w600)),
                   if (best != null) ...[
                     const TextSpan(text: ' · favorite: '),
-                    TextSpan(text: best.title, style: CrText.ui(size: 15, weight: FontWeight.w800)),
+                    TextSpan(text: best.title, style: CrText.ui(size: 15, weight: FontWeight.w600)),
                   ],
                 ]),
           textAlign: TextAlign.center,
@@ -272,7 +272,7 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
             _slap = true;
           }),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         SizedBox(
           height: 66,
           child: Semantics(
@@ -284,7 +284,7 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         TextField(
           controller: _review,
           maxLines: 4,
@@ -313,7 +313,7 @@ class _RateSessionScreenState extends State<RateSessionScreen> {
       key: const ValueKey('saved'),
       children: [
         Text('Saved', style: CrText.number(size: 15, color: CrColors.text2)),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         ScoreSticker(value: a.myScore ?? 0, size: 64, slap: true, semanticLabel: 'Album rating ${fmtScore(a.myScore)} out of 5'),
         const SizedBox(height: 16),
         Semantics(header: true, child: Text("THAT'S A WRAP", textAlign: TextAlign.center, style: CrText.signage(width < 400 ? 44 : 56))),
@@ -411,14 +411,14 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: CrColors.line))),
       child: Row(children: [
         SizedBox(width: 44, child: Cover(albumId: album.id, title: album.title)),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(album.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 15, weight: FontWeight.w700)),
+            Text(album.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 15, weight: FontWeight.w600)),
             Text(album.artist, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 13, color: CrColors.muted)),
           ]),
         ),

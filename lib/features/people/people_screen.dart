@@ -34,7 +34,7 @@ class PeopleScreen extends StatelessWidget {
                   header: true,
                   child: Text(session.isLoggedIn ? 'PEOPLE WHO HEAR\nWHAT YOU HEAR' : 'MEET THE\nLISTENERS', style: CrText.signage(width < 400 ? 44 : 54)),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 Text(
                   session.isLoggedIn
                       ? 'Ranked by how closely their ratings and genre fingerprint line up with yours. The more you rate, the sharper this gets.'
@@ -42,7 +42,7 @@ class PeopleScreen extends StatelessWidget {
                   style: CrText.ui(size: 16, color: CrColors.text2),
                 ),
                 if (!session.isLoggedIn) ...[
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
                   Align(alignment: Alignment.centerLeft, child: CrButton(label: 'Find my matches', onPressed: () => requireLogin(context))),
                 ],
                 const SizedBox(height: 28),
@@ -81,7 +81,7 @@ class _PersonRow extends StatelessWidget {
           const SizedBox(width: 16),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(p.username, style: CrText.ui(size: 17, weight: FontWeight.w800)),
+              Text(p.username, style: CrText.ui(size: 17, weight: FontWeight.w600)),
               Text(p.topGenres.isEmpty ? '—' : p.topGenres.join(' · '), style: CrText.ui(size: 13, color: CrColors.text2)),
               Text(sub, style: CrText.ui(size: 13, color: CrColors.muted)),
             ]),
@@ -92,7 +92,7 @@ class _PersonRow extends StatelessWidget {
               height: 48,
               alignment: Alignment.center,
               decoration: const BoxDecoration(color: CrColors.sticker, shape: BoxShape.circle),
-              child: Text('${p.match!.percent}%', style: CrText.number(size: 13, weight: FontWeight.w800, color: CrColors.onSticker)),
+              child: Text('${p.match!.percent}%', style: CrText.number(size: 13, weight: FontWeight.w600, color: CrColors.onSticker)),
             ),
         ]),
       ),

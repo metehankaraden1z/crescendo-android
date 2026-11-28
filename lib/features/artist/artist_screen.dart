@@ -106,21 +106,21 @@ class _ArtistBodyState extends State<_ArtistBody> {
             children: [
               Semantics(header: true, child: Text(CrText.upper(ar.name), style: CrText.signage(width < 400 ? 52 : 64))),
               if (meta.isNotEmpty) ...[
-                const SizedBox(height: 14),
-                Wrap(spacing: 18, runSpacing: 6, children: [for (final m in meta) Text(m, style: CrText.ui(size: 15, color: CrColors.text2))]),
+                const SizedBox(height: 16),
+                Wrap(spacing: 16, runSpacing: 8, children: [for (final m in meta) Text(m, style: CrText.ui(size: 15, color: CrColors.text2))]),
               ],
               if (ar.genres.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Wrap(spacing: 8, runSpacing: 8, children: [for (final g in ar.genres.take(6)) Chip2(g)]),
               ],
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               _Row(
                 label: 'Crescendo average',
                 child: ar.avg == null
                     ? Text('No ratings yet', style: CrText.ui(size: 16, weight: FontWeight.w600, color: CrColors.muted))
                     : Row(children: [
                         ScoreSticker(value: ar.avg!, rotate: false),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 12),
                         Text(plural(ar.count, 'rating'), style: CrText.ui(size: 16, weight: FontWeight.w600, color: CrColors.muted)),
                       ]),
               ),
@@ -143,7 +143,7 @@ class _ArtistBodyState extends State<_ArtistBody> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Row(children: [
                       SizedBox(width: 26, child: Text('${i + 1}', textAlign: TextAlign.right, style: CrText.number(size: 15, weight: FontWeight.w400, color: CrColors.muted))),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: 16),
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(s.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: CrText.ui(size: 15, weight: FontWeight.w600)),
@@ -197,7 +197,7 @@ class _Row extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: const BoxDecoration(border: Border(top: BorderSide(color: CrColors.line))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(label, style: CrText.ui(size: 13, weight: FontWeight.w700, color: CrColors.text2)),
+          Text(label, style: CrText.ui(size: 13, weight: FontWeight.w600, color: CrColors.text2)),
           const SizedBox(height: 8),
           child,
         ]),
